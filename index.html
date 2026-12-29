@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Dheeraj Patidar – AI Ads &amp; UGC Creator Portfolio</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0B0B0F',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Strict mobile zero-overflow rules (320px - 480px safe) */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      overflow-x: hidden;
+      width: 100%;
+      max-width: 100vw;
+      background-color: #0B0B0F;
+      color: #F4F4F5;
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Brand Accent Gradients */
+    .bg-gradient-accent {
+      background: linear-gradient(135deg, #F59E0B 0%, #EC4899 52%, #8B5CF6 100%);
+    }
+    .text-gradient-accent {
+      background: linear-gradient(135deg, #FBBF24 0%, #F472B6 50%, #A78BFA 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Subtle glass cards for dark theme */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+    }
+
+    /* Subtle custom scrollbar for modal */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-[#0B0B0F] text-zinc-100 selection:bg-pink-500/30 selection:text-white">
+
+  <!-- Ambient Background Glows -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none -z-10">
+    <div class="absolute -top-24 -left-24 w-72 sm:w-[420px] h-72 sm:h-[420px] rounded-full bg-amber-500/10 blur-[100px]"></div>
+    <div class="absolute top-1/3 -right-24 w-72 sm:w-[420px] h-72 sm:h-[420px] rounded-full bg-pink-600/10 blur-[110px]"></div>
+    <div class="absolute bottom-0 left-1/3 w-72 sm:w-[460px] h-72 sm:h-[460px] rounded-full bg-violet-600/10 blur-[120px]"></div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- FIXED HEADER / NAVBAR (Single-line h-16 on Mobile)        -->
+  <!-- ========================================================= -->
+  <header class="fixed top-0 left-0 right-0 z-50 w-full bg-[#0B0B0F]/95 border-b border-white/10 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 w-full">
+      <!-- Brand Logo -->
+      <a href="#top" class="flex items-center gap-2.5 min-w-0 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-accent flex items-center justify-center font-display font-extrabold text-sm text-white shadow-lg shadow-pink-500/20 shrink-0">
+          DP
+        </div>
+        <div class="flex flex-col leading-tight min-w-0">
+          <span class="font-display font-bold text-sm sm:text-base text-white whitespace-nowrap truncate">Dheeraj Patidar</span>
+          <span class="hidden sm:block text-[10px] font-medium tracking-wider uppercase text-zinc-400 whitespace-nowrap">AI &amp; UGC Ad Studio</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-300">
+        <a href="#work" class="hover:text-white transition">Work</a>
+        <a href="#services" class="hover:text-white transition">Services</a>
+        <a href="#process" class="hover:text-white transition">Process</a>
+        <a href="#contact" class="hover:text-white transition">Contact</a>
+      </nav>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Desktop Hire Me CTA (Hidden on narrow mobile, placed inside dropdown) -->
+        <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-accent text-white text-xs sm:text-sm font-semibold shadow-lg shadow-pink-500/25 hover:opacity-95 transition whitespace-nowrap">
+          <span>Hire Me</span>
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="md:hidden w-10 h-10 rounded-xl border border-white/10 bg-white/5 flex items-center justify-center text-white hover:bg-white/10 transition shrink-0">
+          <i id="mobileMenuIcon" class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu (100% Solid Opaque Background — Zero Text Bleed) -->
+    <div id="mobileMenu" class="hidden md:hidden w-full bg-[#0B0B0F] opacity-100 border-t border-b border-white/10 shadow-2xl">
+      <div class="px-4 py-4 space-y-1.5 text-sm font-medium w-full">
+        <div class="px-3.5 pb-2 mb-1 border-b border-white/10 flex items-center justify-between">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">AI &amp; UGC Ad Studio</span>
+          <span class="inline-flex items-center gap-1 text-[10px] text-emerald-400 font-medium">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Available
+          </span>
+        </div>
+        <a href="#work" class="block px-3.5 py-2.5 rounded-xl text-zinc-100 hover:bg-white/10 mobile-link">Work Showcase</a>
+        <a href="#services" class="block px-3.5 py-2.5 rounded-xl text-zinc-100 hover:bg-white/10 mobile-link">Services</a>
+        <a href="#process" class="block px-3.5 py-2.5 rounded-xl text-zinc-100 hover:bg-white/10 mobile-link">Creative Process</a>
+        <a href="#contact" class="block px-3.5 py-2.5 rounded-xl text-zinc-100 hover:bg-white/10 mobile-link">Contact</a>
+        <div class="pt-2 flex flex-col gap-2">
+          <a href="#contact" class="mobile-link w-full py-2.5 px-4 rounded-xl bg-gradient-accent text-white text-sm font-semibold text-center flex items-center justify-center gap-2 shadow-lg shadow-pink-500/20">
+            <span>Hire Me</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- MAIN CONTENT                                              -->
+  <!-- ========================================================= -->
+  <main id="top" class="w-full max-w-full overflow-x-hidden">
+
+    <!-- HERO SECTION -->
+    <section class="pt-28 pb-16 sm:pt-36 sm:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+      <div class="max-w-3xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-card text-xs font-medium text-amber-300 mb-6">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>Available for Brand &amp; Agency Projects</span>
+        </div>
+
+        <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight text-white leading-[1.12] mb-5 break-words">
+          Scroll-Stopping <span class="text-gradient-accent">AI Ads &amp; UGC</span> That Turn Views Into Sales
+        </h1>
+
+        <p class="text-sm sm:text-base lg:text-lg text-zinc-400 leading-relaxed max-w-2xl mx-auto mb-8">
+          I help D2C brands, food &amp; beverage companies, and startups produce studio-grade commercial ads, realistic UGC reels, and multi-format 9:16 &amp; 16:9 campaigns — faster and smarter than traditional shoots.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 w-full max-w-md sm:max-w-none mx-auto">
+          <a href="#work" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-gradient-accent text-white font-semibold text-sm shadow-lg shadow-pink-500/25 hover:opacity-95 transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-play text-xs"></i>
+            <span>Watch Sample Ads</span>
+          </a>
+          <a href="https://wa.me/917987031830?text=Hi%20Dheeraj%2C%20I%20saw%20your%20AI%20%26%20UGC%20Ads%20portfolio%20and%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-7 py-3.5 rounded-full glass-card text-white font-semibold text-sm hover:bg-white/10 transition flex items-center justify-center gap-2">
+            <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i>
+            <span>Chat on WhatsApp</span>
+          </a>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="grid grid-cols-3 gap-3 sm:gap-6 max-w-xl mx-auto mt-12 pt-8 border-t border-white/10">
+          <div>
+            <div class="font-display font-extrabold text-xl sm:text-3xl text-white">9:16 &amp; 16:9</div>
+            <div class="text-[11px] sm:text-xs text-zinc-400 mt-1">Reels &amp; Widescreen</div>
+          </div>
+          <div>
+            <div class="font-display font-extrabold text-xl sm:text-3xl text-white">48–72h</div>
+            <div class="text-[11px] sm:text-xs text-zinc-400 mt-1">Fast Turnaround</div>
+          </div>
+          <div>
+            <div class="font-display font-extrabold text-xl sm:text-3xl text-white">HD SFX</div>
+            <div class="text-[11px] sm:text-xs text-zinc-400 mt-1">Sound &amp; VO Ready</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SAMPLE VIDEO SHOWCASE (GitHub Repo Hosted MP4s)           -->
+    <!-- ========================================================= -->
+    <section id="work" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full border-t border-white/5">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-amber-400">Portfolio Showcase</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white mt-1">Sample Video Work</h2>
+          <p class="text-xs sm:text-sm text-zinc-400 mt-2 max-w-xl">
+            Explore vertical <span class="text-zinc-200 font-medium">9:16</span> Reels and horizontal <span class="text-zinc-200 font-medium">16:9</span> widescreen ads crafted for modern brands. Tap any card to play instantly in HD.
+          </p>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs (Strictly: All, AI Product Ads, UGC Ads, Cinematic Ads) -->
+      <div class="flex flex-wrap items-center gap-2 mb-8 w-full" id="filterTabs">
+        <button data-filter="all" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold transition bg-gradient-accent text-white shadow-lg shadow-pink-500/20">
+          All
+        </button>
+        <button data-filter="ai-product-ads" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold transition glass-card text-zinc-300 hover:text-white hover:bg-white/10">
+          AI Product Ads
+        </button>
+        <button data-filter="ugc-ads" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold transition glass-card text-zinc-300 hover:text-white hover:bg-white/10">
+          UGC Ads
+        </button>
+        <button data-filter="cinematic-ads" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold transition glass-card text-zinc-300 hover:text-white hover:bg-white/10">
+          Cinematic Ads
+        </button>
+      </div>
+
+      <!-- Responsive Video Cards Grid -->
+      <div id="videoGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 items-start w-full min-w-0">
+        <!-- Populated dynamically from SAMPLE_VIDEOS -->
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SERVICES SECTION                                          -->
+    <!-- ========================================================= -->
+    <section id="services" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full border-t border-white/5">
+      <div class="max-w-2xl mb-10">
+        <span class="text-xs font-semibold uppercase tracking-widest text-pink-400">What I Offer</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white mt-1">Ad Creative Services</h2>
+        <p class="text-xs sm:text-sm text-zinc-400 mt-2">
+          Built specifically for paid social ads, product launches, and high-retention brand storytelling.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+        <div class="glass-card rounded-2xl p-6 hover:border-amber-400/30 transition flex flex-col">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-400/25 flex items-center justify-center text-amber-400 text-xl mb-5">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">AI Product Ads</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed mb-4 flex-1">
+            Studio-quality macro shots, spice bursts, liquid splashes, and cinematic hero reveals — without the cost of physical studio shoots.
+          </p>
+          <ul class="text-xs text-zinc-300 space-y-2 border-t border-white/10 pt-4">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400"></i> Food, Beverage, Tech &amp; Skincare</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400"></i> Custom ASMR &amp; Sound Design</li>
+          </ul>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 hover:border-pink-400/30 transition flex flex-col">
+          <div class="w-12 h-12 rounded-xl bg-pink-500/15 border border-pink-400/25 flex items-center justify-center text-pink-400 text-xl mb-5">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">UGC-Style Ads</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed mb-4 flex-1">
+            Native-feeling creator ads designed to stop the scroll on Instagram Reels, YouTube Shorts, and Meta ad feeds with strong hooks.
+          </p>
+          <ul class="text-xs text-zinc-300 space-y-2 border-t border-white/10 pt-4">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-pink-400"></i> Hook-Driven Scripts &amp; Pacing</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-pink-400"></i> Authentic Lifestyle Storytelling</li>
+          </ul>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 hover:border-violet-400/30 transition flex flex-col">
+          <div class="w-12 h-12 rounded-xl bg-violet-500/15 border border-violet-400/25 flex items-center justify-center text-violet-400 text-xl mb-5">
+            <i class="fa-solid fa-film"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">Cinematic Commercials</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed mb-4 flex-1">
+            Dramatic launch films delivered in both vertical mobile feeds and widescreen desktop/YouTube placements in crisp HD MP4.
+          </p>
+          <ul class="text-xs text-zinc-300 space-y-2 border-t border-white/10 pt-4">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-violet-400"></i> 9:16 Vertical (Reels / Shorts)</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-violet-400"></i> 16:9 Horizontal (YouTube / Web)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 4-STEP CREATIVE PROCESS                                   -->
+    <!-- ========================================================= -->
+    <section id="process" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full border-t border-white/5">
+      <div class="max-w-2xl mb-10">
+        <span class="text-xs font-semibold uppercase tracking-widest text-violet-400">How We Work</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white mt-1">4-Step Creative Process</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <div class="glass-card rounded-2xl p-5">
+          <div class="font-display font-extrabold text-2xl text-gradient-accent mb-2">01</div>
+          <h3 class="font-display font-bold text-base text-white mb-1.5">Brief &amp; Hook</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">Share your product photos, brand vibe, and target audience. I plan the opening scroll-stopping hook.</p>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+          <div class="font-display font-extrabold text-2xl text-gradient-accent mb-2">02</div>
+          <h3 class="font-display font-bold text-base text-white mb-1.5">AI Visual Production</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">Generating high-resolution cinematic scenes, macro shots, and smooth product reveals tailored to your brand.</p>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+          <div class="font-display font-extrabold text-2xl text-gradient-accent mb-2">03</div>
+          <h3 class="font-display font-bold text-base text-white mb-1.5">Edit &amp; Sound Design</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">Crisp cuts, beat-synced pacing, ASMR sound effects, voiceover integration, and subtle text overlays.</p>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+          <div class="font-display font-extrabold text-2xl text-gradient-accent mb-2">04</div>
+          <h3 class="font-display font-bold text-base text-white mb-1.5">Multi-Format Export</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">Final review and fast HD MP4 delivery in both 9:16 vertical and 16:9 widescreen formats ready to run.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CONTACT SECTION + WHATSAPP INTEGRATION                    -->
+    <!-- ========================================================= -->
+    <section id="contact" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full border-t border-white/5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5">
+          <span class="text-xs font-semibold uppercase tracking-widest text-amber-400">Let's Collaborate</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white mt-1 mb-4">Ready to Upgrade Your Brand Ads?</h2>
+          <p class="text-sm text-zinc-400 leading-relaxed mb-6">
+            Send a quick brief below or message me directly on WhatsApp. I'll reply with creative ideas and a turnaround estimate tailored to your product.
+          </p>
+
+          <a href="https://wa.me/917987031830?text=Hi%20Dheeraj%2C%20I%20would%20like%20to%20get%20an%20AI%20or%20UGC%20ad%20created%20for%20my%20brand." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/25 transition w-full sm:w-auto justify-center sm:justify-start">
+            <i class="fa-brands fa-whatsapp text-2xl"></i>
+            <div class="text-left">
+              <div class="text-[11px] uppercase tracking-wider font-semibold text-emerald-400">Direct WhatsApp</div>
+              <div class="text-sm font-bold text-white">+91 7987031830</div>
+            </div>
+          </a>
+        </div>
+
+        <div class="lg:col-span-7">
+          <form id="contactForm" class="glass-card rounded-2xl p-5 sm:p-7 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="clientName" class="block text-xs font-medium text-zinc-300 mb-1.5">Your Name *</label>
+                <input id="clientName" type="text" required placeholder="e.g. Rahul Sharma" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-amber-400" />
+              </div>
+              <div>
+                <label for="brandName" class="block text-xs font-medium text-zinc-300 mb-1.5">Brand / Company *</label>
+                <input id="brandName" type="text" required placeholder="e.g. Crunch Masala" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-amber-400" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="adType" class="block text-xs font-medium text-zinc-300 mb-1.5">Ad Category</label>
+                <select id="adType" class="w-full px-3.5 py-2.5 rounded-xl bg-[#14141d] border border-white/10 text-white text-sm focus:outline-none focus:border-amber-400">
+                  <option value="AI Product Ad">AI Product Ad</option>
+                  <option value="UGC Ad">UGC Ad</option>
+                  <option value="Cinematic Ad">Cinematic Ad</option>
+                </select>
+              </div>
+              <div>
+                <label for="adFormat" class="block text-xs font-medium text-zinc-300 mb-1.5">Preferred Format</label>
+                <select id="adFormat" class="w-full px-3.5 py-2.5 rounded-xl bg-[#14141d] border border-white/10 text-white text-sm focus:outline-none focus:border-amber-400">
+                  <option value="9:16 Vertical (Reels / Shorts)">9:16 Vertical (Reels / Shorts)</option>
+                  <option value="16:9 Horizontal (YouTube / Web)">16:9 Horizontal (YouTube / Web)</option>
+                  <option value="Both 9:16 & 16:9">Both 9:16 &amp; 16:9</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="projectDetails" class="block text-xs font-medium text-zinc-300 mb-1.5">Project Brief *</label>
+              <textarea id="projectDetails" rows="3" required placeholder="Tell me about your product, goal, and timeline..." class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm placeholder:text-zinc-500 focus:outline-none focus:border-amber-400 resize-none"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-accent text-white font-semibold text-sm shadow-lg shadow-pink-500/20 hover:opacity-95 transition flex items-center justify-center gap-2">
+              <i class="fa-brands fa-whatsapp text-base"></i>
+              <span>Send Brief via WhatsApp</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- CLEAN FOOTER                                              -->
+  <!-- ========================================================= -->
+  <footer class="border-t border-white/10 py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+      <div class="flex items-center gap-2">
+        <span class="font-display font-bold text-zinc-300">DP Creative</span>
+        <span>•</span>
+        <span>© <span id="yearNow">2026</span> Dheeraj Patidar</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="#work" class="hover:text-zinc-300 transition">Work</a>
+        <a href="#services" class="hover:text-zinc-300 transition">Services</a>
+        <a href="#process" class="hover:text-zinc-300 transition">Process</a>
+        <a href="#contact" class="hover:text-zinc-300 transition">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- ADAPTIVE VIDEO PREVIEW MODAL (9:16 Vertical / 16:9 Wide)  -->
+  <!-- ========================================================= -->
+  <div id="videoModal" class="hidden fixed inset-0 z-[70] bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div id="modalDialog" class="relative w-full max-w-4xl bg-[#111118] border border-white/10 rounded-3xl overflow-hidden shadow-2xl max-h-[92vh] overflow-y-auto custom-scroll">
+      <button type="button" onclick="window.closeVideoModal()" aria-label="Close Preview" class="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-black/70 border border-white/15 text-white hover:bg-white/20 flex items-center justify-center transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="grid grid-cols-1 md:grid-cols-12">
+        <!-- Player Column (Dynamically adapted for 9:16 vs 16:9) -->
+        <div id="modalPlayerCol" class="md:col-span-5 bg-black flex items-center justify-center p-4 sm:p-5">
+          <div id="modalPlayerContainer" class="relative w-full max-w-[270px] aspect-[9/16] rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-[#0B0B0F]">
+            <!-- HTML5 <video> or graceful fallback injected dynamically -->
+          </div>
+        </div>
+
+        <!-- Creative Breakdown Details -->
+        <div id="modalDetailsCol" class="md:col-span-7 p-5 sm:p-7 flex flex-col justify-between min-w-0">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+              <span id="modalBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-amber-500/15 border border-amber-400/30 text-amber-300">AI Product Ads</span>
+              <span id="modalRatioBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/10 text-white">9:16</span>
+              <span id="modalDuration" class="text-[11px] text-zinc-400">0:15</span>
+            </div>
+
+            <h3 id="modalTitle" class="font-display font-bold text-xl sm:text-2xl text-white leading-snug mb-2">Video Title</h3>
+            <p id="modalDesc" class="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-5">Description</p>
+
+            <div class="space-y-3 border-t border-white/10 pt-4 text-xs">
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <div class="text-zinc-500 uppercase tracking-wider text-[10px] font-semibold mb-0.5">Client</div>
+                  <div id="modalClient" class="text-zinc-200 font-medium"></div>
+                </div>
+                <div>
+                  <div class="text-zinc-500 uppercase tracking-wider text-[10px] font-semibold mb-0.5">Format</div>
+                  <div id="modalFormat" class="text-zinc-200 font-medium"></div>
+                </div>
+              </div>
+              <div>
+                <div class="text-zinc-500 uppercase tracking-wider text-[10px] font-semibold mb-0.5">Source File Path</div>
+                <div id="modalFilePath" class="text-zinc-400 font-mono text-[11px] break-all"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-5 mt-5 border-t border-white/10 flex flex-col sm:flex-row gap-2.5">
+            <a href="#contact" onclick="window.closeVideoModal()" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-accent text-white text-xs sm:text-sm font-semibold text-center hover:opacity-95 transition">
+              Request Similar Ad
+            </a>
+            <button type="button" onclick="window.closeVideoModal()" class="py-2.5 px-4 rounded-xl glass-card text-zinc-200 text-xs sm:text-sm font-semibold hover:bg-white/10 transition">
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Message Box -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[90] px-4 py-2.5 rounded-full bg-zinc-900 border border-white/15 text-white text-xs font-medium shadow-2xl flex items-center gap-2">
+    <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400"></i>
+    <span id="toastText">Ready</span>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- GITHUB PAGES PORTFOLIO SCRIPT                             -->
+  <!-- ========================================================= -->
+  <script>
+    /**
+     * =========================================================================
+     * GITHUB PAGES REPOSITORY FOLDER STRUCTURE
+     * =========================================================================
+     * Place your files directly in your GitHub repository like this:
+     *
+     *   your-repo/
+     *   ├── index.html                        <-- This file
+     *   ├── videos/                           <-- Upload all MP4 files here
+     *   │   ├── chips-masala-9x16.mp4
+     *   │   ├── cold-brew-16x9.mp4
+     *   │   ├── sea-buckthorn-9x16.mp4
+     *   │   ├── glow-serum-16x9.mp4
+     *   │   ├── earbuds-9x16.mp4
+     *   │   └── watch-luxury-16x9.mp4
+     *   └── thumbnails/                       <-- Optional poster images (JPG/PNG/WebP)
+     *       ├── chips-masala-9x16.jpg
+     *       ├── cold-brew-16x9.jpg
+     *       ├── sea-buckthorn-9x16.jpg
+     *       ├── glow-serum-16x9.jpg
+     *       ├── earbuds-9x16.jpg
+     *       └── watch-luxury-16x9.jpg
+     *
+     * Then update the `SAMPLE_VIDEOS` array below to match your exact filenames.
+     * Note: Filenames are case-sensitive on GitHub Pages!
+     * Keep individual MP4 files well under 100 MB (ideally 5–25 MB for fast mobile loading).
+     * =========================================================================
+     */
+
+    const categoryMeta = {
+      'ai-product-ads': {
+        label: 'AI Product Ads',
+        gradient: 'from-amber-600 via-orange-700 to-red-900',
+        icon: 'fa-fire-flame-curved'
+      },
+      'ugc-ads': {
+        label: 'UGC Ads',
+        gradient: 'from-emerald-600 via-teal-700 to-stone-900',
+        icon: 'fa-mobile-screen-button'
+      },
+      'cinematic-ads': {
+        label: 'Cinematic Ads',
+        gradient: 'from-indigo-700 via-purple-800 to-black',
+        icon: 'fa-film'
+      }
+    };
+
+    const SAMPLE_VIDEOS = [
+      {
+        id: 'chips-masala-9x16',
+        title: 'Chips Masala Magic – Hero Product Reveal',
+        category: 'ai-product-ads',
+        aspectRatio: '9:16',
+        videoSrc: './videos/chips-masala-9x16.mp4',
+        poster: './thumbnails/chips-masala-9x16.jpg',
+        client: 'Crunch Masala Co.',
+        duration: '0:15',
+        description: 'Cinematic transition from fresh potato to crispy slices, explosive masala spice burst, and crisp hero packet reveal crafted for Instagram Reels and Meta Ads.'
+      },
+      {
+        id: 'cold-brew-16x9',
+        title: 'Artisan Cold Brew – 16:9 Widescreen Ad',
+        category: 'ai-product-ads',
+        aspectRatio: '16:9',
+        videoSrc: './videos/cold-brew-16x9.mp4',
+        poster: './thumbnails/cold-brew-16x9.jpg',
+        client: 'Roast & Pour',
+        duration: '0:20',
+        description: 'Widescreen beverage commercial showcasing roasted coffee beans, slow-motion ice splash, and studio bottle hero frame designed for YouTube and desktop web placements.'
+      },
+      {
+        id: 'sea-buckthorn-9x16',
+        title: 'Sea Buckthorn Pulp – Wellness UGC Reel',
+        category: 'ugc-ads',
+        aspectRatio: '9:16',
+        videoSrc: './videos/sea-buckthorn-9x16.mp4',
+        poster: './thumbnails/sea-buckthorn-9x16.jpg',
+        client: 'Himalayan Roots',
+        duration: '0:14',
+        description: 'Native-feeling Himalayan wellness UGC reel highlighting vibrant golden sea buckthorn berries pouring smoothly into a clean glass with hook-driven pacing.'
+      },
+      {
+        id: 'glow-serum-16x9',
+        title: 'Glow Serum – Horizontal Brand Story UGC',
+        category: 'ugc-ads',
+        aspectRatio: '16:9',
+        videoSrc: './videos/glow-serum-16x9.mp4',
+        poster: './thumbnails/glow-serum-16x9.jpg',
+        client: 'Luma Skincare',
+        duration: '0:18',
+        description: 'Authentic widescreen YouTube UGC ad blending sunlit dropper close-ups with calm, conversational brand storytelling and soft ambient sound design.'
+      },
+      {
+        id: 'earbuds-9x16',
+        title: 'Earbuds – The Awakening & Reveal',
+        category: 'cinematic-ads',
+        aspectRatio: '9:16',
+        videoSrc: './videos/earbuds-9x16.mp4',
+        poster: './thumbnails/earbuds-9x16.jpg',
+        client: 'SonicPulse Audio',
+        duration: '0:12',
+        description: 'Sleek dark-mode vertical tech commercial with neon rim lighting, bass-synced charging case flip, and precision macro details.'
+      },
+      {
+        id: 'watch-luxury-16x9',
+        title: 'Chronograph Watch – 16:9 Cinema Cut',
+        category: 'cinematic-ads',
+        aspectRatio: '16:9',
+        videoSrc: './videos/watch-luxury-16x9.mp4',
+        poster: './thumbnails/watch-luxury-16x9.jpg',
+        client: 'Aurelia Timepieces',
+        duration: '0:22',
+        description: 'Dramatic horizontal launch film featuring metallic reflections, sapphire glass glint, and precision gear shadows crafted for high-impact brand launches.'
+      }
+    ];
+
+    let currentFilter = 'all';
+
+    function showToast(message, isError = false) {
+      const toast = document.getElementById('toast');
+      const icon = document.getElementById('toastIcon');
+      const text = document.getElementById('toastText');
+      text.textContent = message;
+      icon.className = isError
+        ? 'fa-solid fa-circle-exclamation text-rose-400'
+        : 'fa-solid fa-circle-check text-emerald-400';
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3000);
+    }
+
+    // Render Sample Video Grid
+    function renderVideos() {
+      const grid = document.getElementById('videoGrid');
+      const filtered = currentFilter === 'all'
+        ? SAMPLE_VIDEOS
+        : SAMPLE_VIDEOS.filter(v => v.category === currentFilter);
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 glass-card rounded-2xl text-sm text-zinc-400">No sample videos in this category yet.</div>`;
+        return;
+      }
+
+      grid.innerHTML = '';
+      filtered.forEach(video => {
+        const meta = categoryMeta[video.category] || categoryMeta['ai-product-ads'];
+        const isWide = video.aspectRatio === '16:9';
+        const aspectClass = isWide ? 'aspect-video' : 'aspect-[4/5] sm:aspect-[9/16]';
+        const ratioBadge = isWide ? '16:9' : '9:16';
+        const formatText = isWide ? 'Horizontal Ad' : 'Vertical Ad';
+        const formatIcon = isWide ? 'fa-tv' : 'fa-mobile-screen-button';
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.setAttribute('aria-label', `Play ${video.title}`);
+        card.addEventListener('click', () => window.openVideoModal(video.id));
+        card.className = 'group text-left glass-card rounded-2xl overflow-hidden flex flex-col w-full min-w-0 hover:border-white/25 transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-pink-500/60';
+
+        card.innerHTML = `
+          <div class="relative block w-full ${aspectClass} bg-gradient-to-br ${meta.gradient} overflow-hidden">
+            ${video.poster ? `
+              <img
+                src="${video.poster}"
+                alt="${video.title}"
+                loading="lazy"
+                class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                onerror="this.style.display='none'"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/45 group-hover:via-black/40 transition-colors"></div>
+            ` : ''}
+
+            <div class="relative z-10 w-full h-full flex flex-col justify-between p-4">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-black/55 backdrop-blur-md text-white border border-white/15 truncate">
+                    ${meta.label}
+                  </span>
+                  <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-400 text-black shrink-0">
+                    ${ratioBadge}
+                  </span>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-black/60 text-zinc-100 border border-white/10 shrink-0">
+                  ${video.duration}
+                </span>
+              </div>
+
+              <div class="flex flex-col items-center justify-center my-auto text-center">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white/20 backdrop-blur-md border border-white/40 flex items-center justify-center text-white shadow-xl group-hover:scale-110 group-hover:bg-white/30 transition">
+                  <i class="fa-solid fa-play text-base sm:text-lg ml-0.5"></i>
+                </div>
+                <span class="mt-2.5 px-2.5 py-1 rounded-full bg-black/50 backdrop-blur-sm border border-white/15 text-[10px] font-semibold tracking-wider uppercase text-white/95 inline-flex items-center gap-1.5 group-hover:bg-amber-400 group-hover:text-black group-hover:border-amber-400 transition">
+                  <i class="fa-solid fa-circle-play text-[11px]"></i>
+                  <span>Play Preview</span>
+                </span>
+              </div>
+
+              <div class="flex items-center justify-between text-[11px] text-white/90 gap-2">
+                <span class="flex items-center gap-1 truncate"><i class="fa-solid ${formatIcon}"></i> ${formatText}</span>
+                <span class="flex items-center gap-1 shrink-0 text-zinc-200"><i class="fa-solid ${meta.icon} text-[10px]"></i> HD MP4</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 flex flex-col flex-1 min-w-0 w-full">
+            <div class="text-[10px] font-semibold text-amber-400 uppercase tracking-wider mb-1 truncate">
+              ${meta.label} • ${ratioBadge}
+            </div>
+            <h3 class="font-display font-bold text-base sm:text-lg text-white leading-snug mb-1.5 break-words">${video.title}</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed line-clamp-2 flex-1">${video.description}</p>
+            <div class="mt-3.5 text-xs font-semibold text-pink-400 group-hover:text-pink-300 inline-flex items-center gap-1.5 self-start transition">
+              <span>Watch Sample</span>
+              <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // Open Adaptive Video Preview Modal (9:16 Vertical vs 16:9 Widescreen)
+    window.openVideoModal = (videoId) => {
+      const video = SAMPLE_VIDEOS.find(v => v.id === videoId);
+      if (!video) return;
+
+      const meta = categoryMeta[video.category] || categoryMeta['ai-product-ads'];
+      const isWide = video.aspectRatio === '16:9';
+
+      const modal = document.getElementById('videoModal');
+      const playerCol = document.getElementById('modalPlayerCol');
+      const detailsCol = document.getElementById('modalDetailsCol');
+      const playerContainer = document.getElementById('modalPlayerContainer');
+
+      // Dynamically resize columns and container for 9:16 vs 16:9
+      if (isWide) {
+        playerCol.className = 'md:col-span-7 bg-black flex items-center justify-center p-4 sm:p-5';
+        detailsCol.className = 'md:col-span-5 p-5 sm:p-7 flex flex-col justify-between min-w-0';
+        playerContainer.className = 'relative w-full aspect-video rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-[#0B0B0F]';
+      } else {
+        playerCol.className = 'md:col-span-5 bg-black flex items-center justify-center p-4 sm:p-5';
+        detailsCol.className = 'md:col-span-7 p-5 sm:p-7 flex flex-col justify-between min-w-0';
+        playerContainer.className = 'relative w-full max-w-[270px] aspect-[9/16] rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-[#0B0B0F]';
+      }
+
+      // Populate Breakdown Details
+      document.getElementById('modalBadge').textContent = meta.label;
+      document.getElementById('modalRatioBadge').textContent = video.aspectRatio;
+      document.getElementById('modalDuration').textContent = video.duration;
+      document.getElementById('modalTitle').textContent = video.title;
+      document.getElementById('modalDesc').textContent = video.description;
+      document.getElementById('modalClient').textContent = video.client;
+      document.getElementById('modalFormat').textContent = isWide ? '16:9 Horizontal MP4' : '9:16 Vertical MP4';
+      document.getElementById('modalFilePath').textContent = video.videoSrc;
+
+      // Mount HTML5 <video> with graceful fallback if MP4 isn't uploaded yet
+      playerContainer.innerHTML = '';
+      const videoEl = document.createElement('video');
+      videoEl.src = video.videoSrc;
+      if (video.poster) videoEl.poster = video.poster;
+      videoEl.controls = true;
+      videoEl.playsInline = true;
+      videoEl.autoplay = true;
+      videoEl.className = 'w-full h-full object-cover bg-black';
+
+      videoEl.addEventListener('error', () => {
+        playerContainer.innerHTML = `
+          <div class="w-full h-full flex flex-col items-center justify-center text-center p-5 bg-gradient-to-br ${meta.gradient}">
+            <div class="w-12 h-12 rounded-full bg-black/40 border border-white/20 flex items-center justify-center text-amber-300 mb-3">
+              <i class="fa-solid fa-film text-lg"></i>
+            </div>
+            <div class="font-display font-bold text-sm text-white mb-1">Video File Not Found Yet</div>
+            <p class="text-[11px] text-white/80 leading-relaxed mb-3">
+              Upload your MP4 to your GitHub repo at:
+            </p>
+            <code class="px-2.5 py-1.5 rounded-lg bg-black/50 border border-white/15 text-[10px] text-amber-300 font-mono break-all">${video.videoSrc}</code>
+          </div>
+        `;
+      });
+
+      playerContainer.appendChild(videoEl);
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    };
+
+    window.closeVideoModal = () => {
+      const modal = document.getElementById('videoModal');
+      const playerContainer = document.getElementById('modalPlayerContainer');
+      const activeVideo = playerContainer.querySelector('video');
+      if (activeVideo) {
+        activeVideo.pause();
+        activeVideo.removeAttribute('src');
+        activeVideo.load();
+      }
+      playerContainer.innerHTML = '';
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    };
+
+    // Close modal when clicking backdrop or pressing Escape
+    document.getElementById('videoModal').addEventListener('click', (e) => {
+      if (e.target.id === 'videoModal') window.closeVideoModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !document.getElementById('videoModal').classList.contains('hidden')) {
+        window.closeVideoModal();
+      }
+    });
+
+    // Category Filter Tabs
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.className = 'filter-btn px-4 py-2 rounded-full text-xs font-semibold transition glass-card text-zinc-300 hover:text-white hover:bg-white/10';
+        });
+        btn.className = 'filter-btn px-4 py-2 rounded-full text-xs font-semibold transition bg-gradient-accent text-white shadow-lg shadow-pink-500/20';
+        renderVideos();
+      });
+    });
+
+    // Mobile Menu Toggle + 100% Solid Opaque + Auto-Close on Outside Click or Scroll
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileMenuIcon = document.getElementById('mobileMenuIcon');
+
+    window.closeMobileMenu = () => {
+      if (!mobileMenu.classList.contains('hidden')) {
+        mobileMenu.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        mobileMenuIcon.className = 'fa-solid fa-bars text-lg';
+      }
+    };
+
+    mobileMenuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+      mobileMenuIcon.className = isHidden ? 'fa-solid fa-bars text-lg' : 'fa-solid fa-xmark text-lg';
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', window.closeMobileMenu);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!mobileMenu.classList.contains('hidden') && !mobileMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+        window.closeMobileMenu();
+      }
+    });
+
+    window.addEventListener('scroll', window.closeMobileMenu, { passive: true });
+
+    // Contact Form -> Direct WhatsApp Brief
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('clientName').value.trim();
+      const brand = document.getElementById('brandName').value.trim();
+      const type = document.getElementById('adType').value;
+      const format = document.getElementById('adFormat').value;
+      const details = document.getElementById('projectDetails').value.trim();
+
+      const msg = `Hi Dheeraj, I'm ${name} from ${brand}.\nCategory: ${type}\nFormat: ${format}\nBrief: ${details}`;
+      window.open(`https://wa.me/917987031830?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+      showToast('Opening WhatsApp...');
+    });
+
+    // Boot
+    document.getElementById('yearNow').textContent = new Date().getFullYear();
+    renderVideos();
+  </script>
+</body>
+</html>
